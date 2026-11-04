@@ -3,21 +3,48 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>OA 日报查询（网页试用）</title>
+    <title>奶龙捧腹大笑统计</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Bagelway+One&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./styles.css" />
-    <script type="importmap">
-      {
-        "imports": {
-          "preact": "./src/vendor/preact.js",
-          "preact/hooks": "./src/vendor/hooks.js",
-          "htm": "./src/vendor/htm.js",
-          "htm/preact": "./src/vendor/htm-preact.js"
-        }
-      }
-    </script>
   </head>
   <body>
-    <div id="app"></div>
+    <div class="rain-layer" id="rainLayer" aria-hidden="true"></div>
+
+    <main class="stage">
+      <p class="eyebrow">NaiLong Laugh Meter</p>
+      <h1 class="brand">奶龙捧腹大笑</h1>
+      <p class="tagline">点一下奶龙，笑到停不下来</p>
+
+      <button
+        type="button"
+        class="hero-hit"
+        id="heroHit"
+        aria-label="点击让奶龙大笑"
+      >
+        <img
+          class="hero-img"
+          id="heroImg"
+          src="./assets/nailong-cn-03.jpg"
+          alt="奶龙捧腹大笑"
+          draggable="false"
+        />
+        <span class="hero-hint">点我大笑</span>
+      </button>
+
+      <section class="counter-block" aria-live="polite">
+        <p class="counter-label">累计大笑次数</p>
+        <p class="counter-value" id="counterValue">0</p>
+        <div class="counter-actions">
+          <button type="button" class="ghost-btn" id="resetBtn">清零</button>
+        </div>
+      </section>
+    </main>
+
     <script type="module" src="./src/main.js"></script>
   </body>
 </html>
